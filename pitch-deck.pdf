@@ -1,0 +1,170 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 11 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 434 >>
+stream
+BT
+/F1 26 Tf
+50 480 Td
+(Shikayat Saathi) Tj
+/F1 15 Tf
+0 -34 Td
+(Voice-first fraud complaint assistant) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(Speak. Check. Document. Act.) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(A simple assistant for people who need help turning) Tj
+0 -24 Td
+(a fraud incident into a clear, reviewable complaint draft.) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(Hackathon prototype | No API key required) Tj
+0 -24 Td
+(Team Bol Bharat) Tj
+0 -24 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 11 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 539 >>
+stream
+BT
+/F1 26 Tf
+50 480 Td
+(Problem and solution) Tj
+/F1 15 Tf
+0 -34 Td
+(Problem) Tj
+0 -24 Td
+(- Victims may be stressed or uncomfortable with long forms.) Tj
+0 -24 Td
+(- Evidence exists in calls and messages but details are missed.) Tj
+0 -24 Td
+(- Speed matters when money has moved.) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(Solution) Tj
+0 -24 Td
+(- Speak or type what happened.) Tj
+0 -24 Td
+(- Detect common scam signals locally.) Tj
+0 -24 Td
+(- Ask focused questions one by one.) Tj
+0 -24 Td
+(- Review every field before registration.) Tj
+0 -24 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 11 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 637 >>
+stream
+BT
+/F1 26 Tf
+50 480 Td
+(Technology, cost, and fallback) Tj
+/F1 15 Tf
+0 -34 Td
+(Technology) Tj
+0 -24 Td
+(- Browser Web Speech API and Speech Synthesis.) Tj
+0 -24 Td
+(- Vanilla HTML, CSS, and JavaScript.) Tj
+0 -24 Td
+(- Node.js standard-library backend.) Tj
+0 -24 Td
+(- JSON persistence in a Docker volume.) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(Cost and fallback) Tj
+0 -24 Td
+(- No required API key, paid model, or package.) Tj
+0 -24 Td
+(- Typed input works when voice is unavailable.) Tj
+0 -24 Td
+(- Local rules work when an AI provider is unavailable.) Tj
+0 -24 Td
+(- Print/PDF remains available when the backend is unavailable.) Tj
+0 -24 Td
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 11 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 695 >>
+stream
+BT
+/F1 26 Tf
+50 480 Td
+(Launch plan and responsible boundary) Tj
+/F1 15 Tf
+0 -34 Td
+(Launch) Tj
+0 -24 Td
+(- Pilot with cyber-safety volunteers, NGOs, banks, and community centers.) Tj
+0 -24 Td
+(- Measure completion, correction rate, speech failure, and 1930 handoff.) Tj
+0 -24 Td
+(- Expand languages after measuring recognition quality.) Tj
+0 -24 Td
+( ) Tj
+0 -24 Td
+(Boundary) Tj
+0 -24 Td
+(- This prototype registers a confirmed local complaint record.) Tj
+0 -24 Td
+(- It does not automatically submit to cybercrime.gov.in.) Tj
+0 -24 Td
+(- It does not claim an official FIR.) Tj
+0 -24 Td
+(- Production next steps: secure storage, validated AI, and verified official integration.) Tj
+0 -24 Td
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000133 00000 n 
+0000000260 00000 n 
+0000000744 00000 n 
+0000000871 00000 n 
+0000001460 00000 n 
+0000001587 00000 n 
+0000002274 00000 n 
+0000002402 00000 n 
+0000003148 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+3219
+%%EOF
+

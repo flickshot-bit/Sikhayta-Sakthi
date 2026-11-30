@@ -1,0 +1,11 @@
+{
+  "name": "shikayat-saathi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first fraud complaint prototype",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/test.js && node tests/server.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

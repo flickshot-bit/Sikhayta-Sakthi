@@ -1,0 +1,21 @@
+services:
+  shikayat-saathi:
+    build: .
+    container_name: shikayat-saathi
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: ${PORT:-3000}
+      DATA_DIR: ${DATA_DIR:-/app/data}
+      AI_API_KEY: ${AI_API_KEY:-}
+    volumes:
+      - complaints-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  complaints-data:

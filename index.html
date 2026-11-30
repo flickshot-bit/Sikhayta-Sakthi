@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shikayat Saathi - बोलकर scam पहचानें और शिकायत रिपोर्ट बनाएं" />
+  <title>शिकायत साथी | Shikayat Saathi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <div>
+          <h1>शिकायत साथी</h1>
+          <p class="brand-sub">Shikayat Saathi · बोलिए, बचिए, रिपोर्ट कीजिए</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <label class="language-picker" for="voice-language">भाषा
+          <select id="voice-language" aria-label="बोलने की भाषा">
+            <option value="hi-IN">हिंदी / Hinglish</option>
+            <option value="en-IN">English</option>
+          </select>
+        </label>
+        <button id="btn-mute" class="icon-btn" aria-label="आवाज़ बंद/चालू करें" title="आवाज़ बंद/चालू">🔊</button>
+      </div>
+    </header>
+
+    <!-- Browser support notice -->
+    <div id="support-notice" class="notice hidden no-print"></div>
+
+    <main>
+      <!-- SCREEN 1: HOME -->
+      <section id="screen-home" class="screen">
+        <div class="hero">
+          <p class="hero-title">Scam call या message आया?</p>
+          <p class="hero-text">माइक दबाइए और <b>बोलकर</b> बताइए कि क्या हुआ। हम बताएंगे कि यह धोखा है या नहीं, और आपकी शिकायत रिपोर्ट तैयार करेंगे।</p>
+        </div>
+
+        <button id="btn-start" class="mic-btn" aria-label="बोलना शुरू करें">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+        </button>
+        <p class="mic-caption">दबाइए और बोलिए</p>
+
+        <div class="example">
+          <p class="example-title">ऐसे बोल सकते हैं:</p>
+          <p class="example-text">"आज बैंक से कॉल आया, बोला 1 लाख की लॉटरी लगी है, लेने के लिए 6 अंकों का नंबर बताओ"</p>
+        </div>
+
+        <div class="startup-card" aria-live="polite">
+          <div>
+            <strong id="service-status">डेमो मोड तैयार है</strong>
+            <p class="helper">API key के बिना भी यह prototype चलेगा। आप बोलकर या लिखकर रिपोर्ट बना सकते हैं।</p>
+          </div>
+          <button id="btn-demo" class="btn btn-secondary">डेमो चलाएं</button>
+        </div>
+
+        <details class="type-fallback">
+          <summary>माइक नहीं चल रहा? यहाँ लिखें</summary>
+          <textarea id="home-text" rows="3" placeholder="यहाँ लिखिए कि क्या हुआ..."></textarea>
+          <button id="btn-home-text" class="btn btn-secondary">जाँचें</button>
+        </details>
+
+        <div id="history" class="history"></div>
+      </section>
+
+      <!-- SCREEN 2: LISTEN + RESULT -->
+      <section id="screen-check" class="screen hidden">
+        <div class="card">
+          <p class="label">आपने कहा:</p>
+          <div id="live-transcript" class="transcript" aria-live="polite">...</div>
+          <p id="check-status" class="status"></p>
+          <div class="row">
+            <button id="btn-retry" class="btn btn-secondary">🎤 दोबारा बोलें</button>
+            <button id="btn-stop" class="btn btn-secondary hidden">⏹ बस, हो गया</button>
+          </div>
+          <div class="type-fallback inline-fallback">
+            <label for="check-text">या यहाँ लिखें</label>
+            <textarea id="check-text" rows="3" placeholder="क्या हुआ, यहाँ लिखिए..."></textarea>
+            <button id="btn-check-text" class="btn btn-secondary">जाँचें</button>
+          </div>
+        </div>
+
+        <div id="result" class="card result hidden">
+          <div id="risk-badge" class="risk-badge"></div>
+          <p id="scam-type" class="scam-type"></p>
+          <p id="risk-advice" class="advice"></p>
+          <div id="flags-wrap">
+            <p class="label">खतरे के संकेत (Red flags):</p>
+            <ul id="flags" class="flags"></ul>
+          </div>
+          <p id="auto-next" class="status"></p>
+          <div class="row">
+            <button id="btn-report" class="btn btn-primary">📝 रिपोर्ट बनाएं</button>
+            <button id="btn-new-1" class="btn btn-secondary">🔄 नया चेक</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: VOICE Q&A -->
+      <section id="screen-chat" class="screen hidden">
+        <div class="flow-grid">
+          <div>
+            <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+            <div id="chat" class="chat" aria-live="polite"></div>
+            <p id="chat-status" class="status" role="status"></p>
+            <div class="chat-controls">
+              <button id="btn-answer" class="mic-btn small" aria-label="जवाब बोलें">
+                <span class="mic-icon" aria-hidden="true">🎤</span>
+              </button>
+              <button id="btn-skip" class="btn btn-secondary">छोड़ें</button>
+            </div>
+            <div class="type-row">
+              <input id="chat-text" type="text" placeholder="या यहाँ लिखें..." aria-label="जवाब लिखें" />
+              <button id="btn-chat-send" class="btn btn-secondary">भेजें</button>
+            </div>
+          </div>
+          <aside class="details-panel" aria-labelledby="details-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">रिपोर्ट का मसौदा</p>
+                <h2 id="details-title">निकाली गई जानकारी</h2>
+              </div>
+              <span id="form-status" class="form-status">जाँच बाकी</span>
+            </div>
+            <div id="live-fields" class="live-fields"></div>
+            <p class="helper">हर उत्तर के बाद जानकारी यहाँ दिखेगी। समीक्षा में आप इसे बदल सकते हैं।</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: REPORT -->
+      <section id="screen-report" class="screen hidden">
+        <div id="review-card" class="review-card card">
+          <p class="eyebrow">अंतिम समीक्षा</p>
+          <h2>रिपोर्ट सेव करने से पहले जाँचें</h2>
+          <p class="helper">खाली या गलत जानकारी बदलें। यह ऐप आपकी ओर से शिकायत अपने-आप जमा नहीं करता।</p>
+          <div id="review-form" class="review-form"></div>
+          <div class="row">
+            <button id="btn-confirm-report" class="btn btn-primary">पुष्टि करके रिपोर्ट सेव करें</button>
+            <button id="btn-back-chat" class="btn btn-secondary">वापस सवालों पर</button>
+          </div>
+        </div>
+        <div id="report" class="report hidden"></div>
+        <p id="submission-status" class="submission-status" role="status"></p>
+        <div class="actions no-print">
+          <button id="btn-pdf" class="btn btn-primary">⬇️ PDF सेव / प्रिंट करें</button>
+          <a href="tel:1930" class="btn btn-danger">📞 1930 पर कॉल करें</a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="btn btn-secondary">🌐 cybercrime.gov.in खोलें</a>
+          <button id="btn-new-2" class="btn btn-secondary">🔄 नया चेक</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer no-print">
+      <p>पैसे कट गए? तुरंत <a href="tel:1930"><b>1930</b></a> पर कॉल करें · <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></p>
+      <p class="small">बेहतर अनुभव के लिए Google Chrome इस्तेमाल करें। यह ऐप एक सहायक है, आधिकारिक शिकायत पोर्टल नहीं।</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
